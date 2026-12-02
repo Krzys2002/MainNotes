@@ -1,9 +1,7 @@
 ---
 title: Formula Calculation and Clamping
 tags:
-  - #application
-  - #structured-text
-  - #exam
+  - application
 ---
 
 # Formula Calculation and Clamping
@@ -40,3 +38,61 @@ Calculate a numerical expression and limit the result to a required range.
 
 ## Exam Tasks
 - [[Task 7 - Formula With Limits]]
+
+## System Description
+A numerical application calculates a formula using REAL arithmetic and clamps the final result to a safe or required range.
+
+## Application Tags And Reuse
+- Type: #application #structured-text #system-description
+- Related topics: [[Structured Text (ST)]], [[Analog Scaling]]
+- Used functions/instructions: [[LIMIT]], [[COMPARE]]
+- Main language: [[Structured Text (ST)]]
+
+## ST Application Base
+
+### Mermaid System Diagram
+```mermaid
+flowchart LR
+    X --> Formula["x*x + 5*x - 10"]
+    Formula --> Clamp["LIMIT"]
+    Clamp --> Y
+```
+
+### Inputs, Outputs, And Internal Data
+- Input: `X`.
+- Outputs: `Y_Raw`, `Y`.
+- No persistent internal state.
+
+### Assumptions
+- Symbolic variable names are used; map them to real PLC addresses in the PLC tag table.
+- The code is a reusable base, not a final safety design.
+- Vendor-specific syntax may need small changes in TIA Portal, CODESYS, or another IEC 61131-3 tool.
+
+### Variable Declaration
+```iecst
+PROGRAM App_FormulaCalculationAndClamping
+VAR_INPUT
+    X : REAL;
+END_VAR
+VAR_OUTPUT
+    Y_Raw : REAL;
+    Y     : REAL;
+END_VAR
+```
+
+### Structured Text Application
+```iecst
+(* Input section *)
+(* X is already a valid REAL value. *)
+
+(* Work section *)
+Y_Raw := X * X + 5.0 * X - 10.0;
+
+(* Output section *)
+Y := LIMIT(MN := -10.0, IN := Y_Raw, MX := 40.0);
+```
+
+### Commissioning Checklist
+- Check X=0 gives -10.
+- Check large X clamps at 40.
+- Use REAL constants to avoid integer behavior.

@@ -58,7 +58,7 @@ stateDiagram-v2
       RunB --> DoneB: FinishB
     }
     RunParallel --> Finished: FinishA and FinishB
-    Finished --> Idle: TotalStart
+    Finished --> Idle: TotalFinish
 ```
 
 ### Assumptions And I/O

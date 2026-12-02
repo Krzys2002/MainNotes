@@ -11,14 +11,12 @@
             "id": "0141bfb0dbbf6878",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "Knowlage/Control Theory/Control Theory Test 2 -- Full Solutions.md",
-                "mode": "preview",
-                "source": false
+                "file": "Knowlage/PLC/Presentations/07_PLC_lecture_2025_hardware_6pp.pdf"
               },
-              "icon": "lucide-file",
-              "title": "Control Theory Test 2 -- Full Solutions"
+              "icon": "lucide-file-text",
+              "title": "07_PLC_lecture_2025_hardware_6pp"
             }
           },
           {
@@ -191,8 +189,10 @@
   },
   "active": "0141bfb0dbbf6878",
   "lastOpenFiles": [
-    "Knowlage/Control Theory/Control Theory Study Guide by Topic Full.md",
+    "Knowlage/PLC/00 Maps of Content/Exam Preparation.md",
+    "Knowlage/PLC/03 Programming Languages/Ladder Diagram (LD).md",
     "Knowlage/Control Theory/Control Theory Test 2 -- Full Solutions.md",
+    "Knowlage/Control Theory/Control Theory Study Guide by Topic Full.md",
     "PLC_Lab6_Analog_Signal_Generator_Solution.md",
     "Excalidraw/Drawing 2026-06-15 12.58.13.excalidraw.md",
     "Knowlage/Control Theory/Control_Theory_Study_Guide_By_Topic_FULL_with_Taylor.md",

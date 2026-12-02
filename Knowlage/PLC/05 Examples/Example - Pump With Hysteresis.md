@@ -3,9 +3,19 @@ title: Example - Pump With Hysteresis
 tags:
   - #example
   - #analog
+  - #structured-text
+  - #full-code
 ---
 
 # Example - Pump With Hysteresis
+
+## Example Metadata
+- Type: #example #structured-text #full-code
+- Related topics: [[Pump Control]], [[Analog Scaling]]
+- Used functions/instructions: [[COMPARE]], [[RESET]], [[SET]]
+- Main language: [[Structured Text (ST)]]
+- Reuse goal: Copy the variable declaration and the input/work/output sections into a small test program.
+
 
 > [!info] Source spine
 - [[Presentations/02_PLC_lecture_2025_4pp-2.pdf|Lecture 02 - Counters and literals]]

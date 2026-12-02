@@ -8,6 +8,14 @@ tags:
 
 # Full Code - Alarm Latch With Acknowledge
 
+## Example Metadata
+- Type: #example #structured-text #full-code
+- Related topics: [[Structured Text (ST)]]
+- Used functions/instructions: No specific PLC instruction beyond ST operators.
+- Main language: [[Structured Text (ST)]]
+- Reuse goal: Copy the variable declaration and the input/work/output sections into a small test program.
+
+
 ## Full Working Code
 
 ### Mermaid Diagram

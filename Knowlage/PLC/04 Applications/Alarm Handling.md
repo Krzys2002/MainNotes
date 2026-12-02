@@ -1,8 +1,7 @@
 ---
 title: Alarm Handling
 tags:
-  - #application
-  - #memory
+  - application
 ---
 
 # Alarm Handling
@@ -41,3 +40,67 @@ Detect, latch, acknowledge, and display abnormal conditions.
 
 ## Exam Tasks
 - No direct task yet.
+
+## System Description
+Alarm handling separates current fault state, latched alarm memory, and operator acknowledgement. This keeps brief faults visible until reviewed.
+
+## Application Tags And Reuse
+- Type: #application #structured-text #system-description
+- Related topics: [[PLC Memory]], [[HMI and Manual Control]], [[Edge Detection]]
+- Used functions/instructions: [[SET]], [[RESET]], [[R_TRIG]], [[F_TRIG]]
+- Main language: [[Structured Text (ST)]]
+
+## ST Application Base
+
+### Mermaid System Diagram
+```mermaid
+flowchart LR
+    Fault --> Active
+    Fault --> Latched
+    Ack --> Clear["Clear when fault gone"]
+    Clear --> Latched
+```
+
+### Inputs, Outputs, And Internal Data
+- Inputs: `FaultCondition`, `Ack`.
+- Outputs: `AlarmActive`, `AlarmLatched`.
+- No extra internal variables required.
+
+### Assumptions
+- Symbolic variable names are used; map them to real PLC addresses in the PLC tag table.
+- The code is a reusable base, not a final safety design.
+- Vendor-specific syntax may need small changes in TIA Portal, CODESYS, or another IEC 61131-3 tool.
+
+### Variable Declaration
+```iecst
+PROGRAM App_AlarmHandling
+VAR_INPUT
+    FaultCondition : BOOL;
+    Ack            : BOOL;
+END_VAR
+VAR_OUTPUT
+    AlarmActive  : BOOL;
+    AlarmLatched : BOOL;
+END_VAR
+```
+
+### Structured Text Application
+```iecst
+(* Input section *)
+AlarmActive := FaultCondition;
+
+(* Work section *)
+IF FaultCondition THEN
+    AlarmLatched := TRUE;
+ELSIF Ack THEN
+    AlarmLatched := FALSE;
+END_IF;
+
+(* Output section *)
+(* AlarmActive and AlarmLatched are sent to HMI/alarm list. *)
+```
+
+### Commissioning Checklist
+- Short fault latches alarm.
+- Ack does not clear while fault remains active.
+- Ack clears after fault disappears.

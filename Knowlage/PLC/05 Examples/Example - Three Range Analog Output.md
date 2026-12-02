@@ -4,9 +4,19 @@ tags:
   - #example
   - #analog
   - #exam
+  - #structured-text
+  - #full-code
 ---
 
 # Example - Three Range Analog Output
+
+## Example Metadata
+- Type: #example #structured-text #full-code
+- Related topics: [[Analog Threshold Classification]], [[Analog Scaling]]
+- Used functions/instructions: [[LIMIT]], [[NORM_X]], [[SCALE_X]]
+- Main language: [[Structured Text (ST)]]
+- Reuse goal: Copy the variable declaration and the input/work/output sections into a small test program.
+
 
 > [!info] Source spine
 - [[Presentations/02_PLC_lecture_2025_4pp-2.pdf|Lecture 02 - Counters and literals]]

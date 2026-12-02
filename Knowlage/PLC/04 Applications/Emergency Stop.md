@@ -1,9 +1,7 @@
 ---
 title: Emergency Stop
 tags:
-  - #application
-  - #hardware
-  - #exam
+  - application
 ---
 
 # Emergency Stop
@@ -40,3 +38,74 @@ Stop hazardous motion safely.
 ## Exam Tasks
 - [[Task 1 - PLC Wiring Diagram]]
 - [[Task 2 - Start Stop Motor]]
+
+## System Description
+Emergency stop handling in this educational software base shows how PLC logic should react to a safety chain status. Real emergency stop removal of power must be safety-rated hardware or a safety PLC.
+
+## Application Tags And Reuse
+- Type: #application #structured-text #system-description
+- Related topics: [[Digital Inputs and Outputs]], [[PLC Wiring]], [[HMI and Manual Control]]
+- Used functions/instructions: [[RESET]], [[SET]]
+- Main language: [[Structured Text (ST)]]
+
+## ST Application Base
+
+### Mermaid System Diagram
+```mermaid
+flowchart LR
+    EStopOK --> Logic["Permit logic"]
+    Reset --> Logic
+    Logic --> MachineEnable
+    Logic --> Status
+```
+
+### Inputs, Outputs, And Internal Data
+- Inputs: `EStopOK`, `Reset`, `StartRequest`.
+- Outputs: `MachineEnable`, `EStopAlarm`.
+- Internal: alarm latch.
+
+### Assumptions
+- Symbolic variable names are used; map them to real PLC addresses in the PLC tag table.
+- The code is a reusable base, not a final safety design.
+- Vendor-specific syntax may need small changes in TIA Portal, CODESYS, or another IEC 61131-3 tool.
+
+### Variable Declaration
+```iecst
+PROGRAM App_EmergencyStopReaction
+VAR_INPUT
+    EStopOK      : BOOL;
+    Reset        : BOOL;
+    StartRequest : BOOL;
+END_VAR
+VAR_OUTPUT
+    MachineEnable : BOOL;
+    EStopAlarm    : BOOL;
+END_VAR
+VAR
+    EnableLatch : BOOL;
+END_VAR
+```
+
+### Structured Text Application
+```iecst
+(* Input section *)
+IF NOT EStopOK THEN
+    EStopAlarm := TRUE;
+    EnableLatch := FALSE;
+ELSIF Reset THEN
+    EStopAlarm := FALSE;
+END_IF;
+
+(* Work section *)
+IF StartRequest AND EStopOK AND (NOT EStopAlarm) THEN
+    EnableLatch := TRUE;
+END_IF;
+
+(* Output section *)
+MachineEnable := EnableLatch AND EStopOK AND (NOT EStopAlarm);
+```
+
+### Commissioning Checklist
+- Opening EStopOK disables MachineEnable.
+- Reset clears alarm only after EStopOK is restored.
+- StartRequest is required after reset.

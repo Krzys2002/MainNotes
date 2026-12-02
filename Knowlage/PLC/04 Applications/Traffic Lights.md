@@ -1,9 +1,7 @@
 ---
 title: Traffic Lights
 tags:
-  - #application
-  - #sfc
-  - #timer
+  - application
 ---
 
 # Traffic Lights
@@ -40,3 +38,85 @@ Cycle outputs through timed states.
 
 ## Exam Tasks
 - No direct task yet.
+
+## System Description
+A traffic light application cycles through timed phases. A state variable owns which lamp is active.
+
+## Application Tags And Reuse
+- Type: #application #structured-text #system-description
+- Related topics: [[Sequential Programming]], [[Timers]]
+- Used functions/instructions: [[TON]], [[SET]], [[RESET]]
+- Main language: [[Structured Text (ST)]]
+
+## ST Application Base
+
+### Mermaid System Diagram
+```mermaid
+stateDiagram-v2
+    [*] --> Green
+    Green --> Yellow: timer done
+    Yellow --> Red: timer done
+    Red --> Green: timer done
+```
+
+### Inputs, Outputs, And Internal Data
+- Inputs: `Enable`, `Reset`.
+- Outputs: `Green`, `Yellow`, `Red`.
+- Internal: phase and timer.
+
+### Assumptions
+- Symbolic variable names are used; map them to real PLC addresses in the PLC tag table.
+- The code is a reusable base, not a final safety design.
+- Vendor-specific syntax may need small changes in TIA Portal, CODESYS, or another IEC 61131-3 tool.
+
+### Variable Declaration
+```iecst
+PROGRAM App_TrafficLights
+VAR_INPUT
+    Enable : BOOL;
+    Reset  : BOOL;
+END_VAR
+VAR_OUTPUT
+    Green  : BOOL;
+    Yellow : BOOL;
+    Red    : BOOL;
+END_VAR
+VAR
+    Phase      : INT := 0;
+    PhaseTimer : TON;
+    PhasePT    : TIME;
+END_VAR
+```
+
+### Structured Text Application
+```iecst
+(* Input section *)
+IF Reset OR (NOT Enable) THEN
+    Phase := 0;
+END_IF;
+
+(* Work section *)
+CASE Phase OF
+0: PhasePT := T#10s;
+1: PhasePT := T#2s;
+2: PhasePT := T#10s;
+END_CASE;
+
+PhaseTimer(IN := Enable AND (NOT PhaseTimer.Q), PT := PhasePT);
+IF Enable AND PhaseTimer.Q THEN
+    Phase := Phase + 1;
+    IF Phase > 2 THEN
+        Phase := 0;
+    END_IF;
+END_IF;
+
+(* Output section *)
+Green := Enable AND (Phase = 0);
+Yellow := Enable AND (Phase = 1);
+Red := Enable AND (Phase = 2);
+```
+
+### Commissioning Checklist
+- Only one lamp is TRUE.
+- Reset returns to green phase.
+- Phase times can be adjusted in one CASE block.

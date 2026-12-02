@@ -8,6 +8,14 @@ tags:
 
 # Full Code - Counter With Reset And Done
 
+## Example Metadata
+- Type: #example #structured-text #full-code
+- Related topics: [[Structured Text (ST)]]
+- Used functions/instructions: [[CTU]], [[R_TRIG]]
+- Main language: [[Structured Text (ST)]]
+- Reuse goal: Copy the variable declaration and the input/work/output sections into a small test program.
+
+
 ## Full Working Code
 
 ### Mermaid Diagram

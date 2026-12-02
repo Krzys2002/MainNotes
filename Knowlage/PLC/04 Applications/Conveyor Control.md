@@ -1,8 +1,7 @@
 ---
 title: Conveyor Control
 tags:
-  - #application
-  - #ladder
+  - application
 ---
 
 # Conveyor Control
@@ -43,3 +42,75 @@ Move items between stations with sensors, motor outputs, and jam detection.
 
 ## Exam Tasks
 - No direct task yet.
+
+## System Description
+A conveyor application starts and stops a conveyor, monitors a photoeye, and raises a jam alarm if the sensor remains blocked too long while running.
+
+## Application Tags And Reuse
+- Type: #application #structured-text #system-description
+- Related topics: [[Sequential Programming]], [[Digital Inputs and Outputs]], [[Counters]]
+- Used functions/instructions: [[TON]], [[CTU]], [[R_TRIG]], [[SET]], [[RESET]]
+- Main language: [[Structured Text (ST)]]
+
+## ST Application Base
+
+### Mermaid System Diagram
+```mermaid
+flowchart LR
+    StartStop["Run command"] --> ConveyorCmd
+    ConveyorCmd --> JamLogic
+    PhotoeyeBlocked --> JamLogic
+    JamLogic --> JamTimer
+    JamTimer --> JamAlarm
+```
+
+### Inputs, Outputs, And Internal Data
+- Inputs: start, stop, stop chain, photoeye, acknowledgement.
+- Outputs: conveyor command and jam alarm.
+- Internal: run latch and jam timer.
+
+### Assumptions
+- Symbolic variable names are used; map them to real PLC addresses in the PLC tag table.
+- The code is a reusable base, not a final safety design.
+- Vendor-specific syntax may need small changes in TIA Portal, CODESYS, or another IEC 61131-3 tool.
+
+### Variable Declaration
+```iecst
+PROGRAM App_ConveyorControl
+VAR_INPUT
+    Start           : BOOL;
+    StopOK          : BOOL;
+    PhotoeyeBlocked : BOOL;
+    Ack             : BOOL;
+END_VAR
+VAR_OUTPUT
+    ConveyorCmd : BOOL;
+    JamAlarm    : BOOL;
+END_VAR
+VAR
+    RunLatch : BOOL;
+    JamTimer : TON;
+END_VAR
+```
+
+### Structured Text Application
+```iecst
+(* Input section *)
+RunLatch := StopOK AND (Start OR RunLatch);
+
+(* Work section *)
+JamTimer(IN := RunLatch AND PhotoeyeBlocked, PT := T#5s);
+IF JamTimer.Q THEN
+    JamAlarm := TRUE;
+ELSIF Ack AND (NOT PhotoeyeBlocked) THEN
+    JamAlarm := FALSE;
+END_IF;
+
+(* Output section *)
+ConveyorCmd := RunLatch AND (NOT JamAlarm);
+```
+
+### Commissioning Checklist
+- Conveyor starts with Start and StopOK.
+- Blocked photoeye for 5 s latches JamAlarm.
+- JamAlarm stops conveyor command until acknowledged after clear.

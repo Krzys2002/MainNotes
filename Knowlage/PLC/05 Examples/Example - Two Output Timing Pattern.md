@@ -4,9 +4,19 @@ tags:
   - #example
   - #timer
   - #exam
+  - #structured-text
+  - #full-code
 ---
 
 # Example - Two Output Timing Pattern
+
+## Example Metadata
+- Type: #example #structured-text #full-code
+- Related topics: [[Periodic Signal Generation]]
+- Used functions/instructions: [[TON]], [[TP]]
+- Main language: [[Structured Text (ST)]]
+- Reuse goal: Copy the variable declaration and the input/work/output sections into a small test program.
+
 
 > [!info] Source spine
 - [[Presentations/02_PLC_lecture_2025_4pp-2.pdf|Lecture 02 - Counters and literals]]

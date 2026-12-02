@@ -1,0 +1,15 @@
+views:
+  - type: list
+    name: Aplications
+    filters:
+      and:
+        - file.tags.contains("application")
+    order:
+      - file.name
+      - tags
+    markers: bullet
+    indentProperties: true
+  - type: table
+    name: View
+  - type: list
+    name: View 2

@@ -1,9 +1,7 @@
 ---
 title: Cyclic Interrupt Pulse Generator
 tags:
-  - #application
-  - #timer
-  - #exam
+  - application
 ---
 
 # Cyclic Interrupt Pulse Generator
@@ -41,3 +39,75 @@ Generate the same pattern as timer logic using a fixed cyclic interrupt.
 
 ## Exam Tasks
 - [[Task 6 - Cyclic Interrupt Timing]]
+
+## System Description
+A cyclic interrupt pulse generator uses a known interrupt period instead of IEC timers. It is useful when exam tasks require timing without timer blocks.
+
+## Application Tags And Reuse
+- Type: #application #structured-text #system-description
+- Related topics: [[Cyclic Interrupt]], [[Discrete Approximation]], [[Periodic Signal Generation]]
+- Used functions/instructions: [[COMPARE]], [[MOVE]]
+- Main language: [[Structured Text (ST)]]
+
+## ST Application Base
+
+### Mermaid System Diagram
+```mermaid
+flowchart TD
+    OB["Cyclic OB"] --> Tick
+    Tick --> Compare["Compare tick windows"]
+    Compare --> Outputs
+```
+
+### Inputs, Outputs, And Internal Data
+- Input: `Enable`.
+- Outputs: `OutA`, `OutB`, `CycleSecond`.
+- Internal: tick counter.
+
+### Assumptions
+- Symbolic variable names are used; map them to real PLC addresses in the PLC tag table.
+- The code is a reusable base, not a final safety design.
+- Vendor-specific syntax may need small changes in TIA Portal, CODESYS, or another IEC 61131-3 tool.
+
+### Variable Declaration
+```iecst
+PROGRAM App_CyclicInterruptPulseGenerator
+VAR_INPUT
+    Enable : BOOL;
+END_VAR
+VAR_OUTPUT
+    OutA        : BOOL;
+    OutB        : BOOL;
+    CycleSecond : REAL;
+END_VAR
+VAR
+    Tick : INT;
+END_VAR
+```
+
+### Structured Text Application
+```iecst
+(* Input section *)
+(* Assumed call period: 100 ms. *)
+
+(* Work section *)
+IF Enable THEN
+    Tick := Tick + 1;
+    IF Tick >= 160 THEN
+        Tick := 0;
+    END_IF;
+ELSE
+    Tick := 0;
+END_IF;
+
+CycleSecond := INT_TO_REAL(Tick) * 0.1;
+
+(* Output section *)
+OutA := Enable AND (CycleSecond < 10.0);
+OutB := Enable AND (CycleSecond >= 2.0) AND (CycleSecond < 4.0);
+```
+
+### Commissioning Checklist
+- Confirm the OB period really is 100 ms.
+- Change tick limits if the OB period changes.
+- Monitor CycleSecond during commissioning.

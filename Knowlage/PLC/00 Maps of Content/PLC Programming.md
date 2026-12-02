@@ -39,3 +39,6 @@ tags:
 - [[Full Code - Conveyor Jam Detection]]
 - [[Full Code - Alarm Latch With Acknowledge]]
 - [[Full Code - Temperature Alarm And Cooling Fan]]
+## Bases
+- [[Application Base]]
+- [[Example Base]]
