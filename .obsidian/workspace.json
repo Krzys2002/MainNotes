@@ -4,165 +4,52 @@
     "type": "split",
     "children": [
       {
-        "id": "f38f3750704b34b1",
+        "id": "16cead125b6c3ea5",
         "type": "tabs",
         "children": [
           {
-            "id": "143e303972984487",
+            "id": "bbabbe27c4a7156c",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Knowlage/PLC/06 Solved Tasks/Task 3 - Motor Run Time Limit.md",
+                "file": "Knowlage/Thesis - Mini Robot/2026-12-04 - One-robot bench test.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Task 3 - Motor Run Time Limit"
+              "title": "2026-12-04 - One-robot bench test"
             }
           },
           {
-            "id": "5380d9ec45fbdb53",
+            "id": "1193509662c01c21",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Knowlage/PLC/06 Solved Tasks/Task 4 - Motor Light Flashing.md",
+                "file": "Knowlage/Thesis - Mini Robot/Calibration instruction.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Task 4 - Motor Light Flashing"
+              "title": "Calibration instruction"
             }
           },
           {
-            "id": "d99292ad11723608",
+            "id": "1f2e35218d66b1b4",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Knowlage/PLC/06 Solved Tasks/Task 5 - Timed Output Pattern.md",
+                "file": "Knowlage/Thesis - Mini Robot/Mini Robot Thesis - Calibration Knowledge.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Task 5 - Timed Output Pattern"
-            }
-          },
-          {
-            "id": "dac2a67c837f7903",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Knowlage/PLC/06 Solved Tasks/Task 7 - Formula With Limits.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Task 7 - Formula With Limits"
-            }
-          },
-          {
-            "id": "0826d4f912ef2513",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Knowlage/PLC/06 Solved Tasks/Task 8 - Arithmetic Sequence Block.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Task 8 - Arithmetic Sequence Block"
-            }
-          },
-          {
-            "id": "fd7d62dae9d840d8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Knowlage/Artificial Intelligence/Decision Networks and Value of Information.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Decision Networks and Value of Information"
-            }
-          },
-          {
-            "id": "c9e1454e4b5eb22e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Knowlage/PLC/06 Solved Tasks/Task 10 - PI Controller With Weighting.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Task 10 - PI Controller With Weighting"
-            }
-          },
-          {
-            "id": "2be027394c538c24",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Knowlage/PLC/06 Solved Tasks/Task 12 - Parallel SFC Processes.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Task 12 - Parallel SFC Processes"
-            }
-          },
-          {
-            "id": "9f5feba1d7248dd9",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Knowlage/PLC/06 Solved Tasks/Task 13 - Analog Threshold Outputs.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Task 13 - Analog Threshold Outputs"
-            }
-          },
-          {
-            "id": "d1a59154de2b2147",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Knowlage/PLC/06 Solved Tasks/Task 14 - Variable Output Pulse Mode.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Task 14 - Variable Output Pulse Mode"
-            }
-          },
-          {
-            "id": "cb99edd66338927e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Knowlage/PLC/02 PLC Instructions/CTU.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "CTU"
+              "title": "Mini Robot Thesis - Calibration Knowledge"
             }
           }
-        ],
-        "currentTab": 5
+        ]
       }
     ],
     "direction": "vertical"
@@ -182,7 +69,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -219,7 +108,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 244.5
   },
   "right": {
     "id": "1010642231f72479",
@@ -334,7 +223,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 405.5
+    "width": 290.7578125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -351,34 +240,35 @@
       "codex-panel:Open panel": false
     }
   },
-  "active": "fd7d62dae9d840d8",
+  "active": "c1658795afa12457",
   "lastOpenFiles": [
-    "Knowlage/Artificial Intelligence/Bayes Filter - Door Example.md",
-    "Knowlage/Artificial Intelligence/Bayes Filter.md",
-    "Knowlage/Artificial Intelligence/Artificial Intelligence.md",
-    "Knowlage/Artificial Intelligence/AI Foundations and Robotics History.md",
-    "Knowlage/Artificial Intelligence/AI Course Sources.md",
-    "Knowlage/Artificial Intelligence/AI Course Project.md",
-    "Knowlage/PLC/06 Solved Tasks/Task 9 - Digital Approximation.md",
-    "Knowlage/Artificial Intelligence/State-Space Search.md",
-    "Knowlage/Artificial Intelligence/Simultaneous Localization and Mapping.md",
-    "Knowlage/Artificial Intelligence/Sequential Decisions and MDPs.md",
-    "Knowlage/Artificial Intelligence/Robot Motion Planning.md",
-    "Knowlage/Artificial Intelligence/Probability and Bayesian Inference.md",
-    "Knowlage/Artificial Intelligence/Model Evaluation and Validation.md",
-    "Knowlage/Artificial Intelligence/Machine Learning Fundamentals.md",
-    "Knowlage/Artificial Intelligence/Logistic Regression.md",
-    "Knowlage/Artificial Intelligence/Linear and Ridge Regression.md",
-    "Knowlage/Artificial Intelligence/K-Nearest Neighbors.md",
-    "Knowlage/Artificial Intelligence/Kalman Gain.md",
-    "Knowlage/Artificial Intelligence/Kalman Filter.md",
-    "Knowlage/Artificial Intelligence/K-Means Clustering.md",
-    "Knowlage/Artificial Intelligence/Intelligent Agents and Task Environments.md",
-    "Knowlage/Artificial Intelligence/Extended Kalman Filter.md",
+    "Knowlage/Thesis - Mini Robot/Mini Robot Thesis - Calibration Knowledge.md",
+    "Knowlage/Thesis - Mini Robot/Calibration instruction.md",
+    "Knowlage/Thesis - Mini Robot/2026-12-04 - One-robot bench test.md",
+    "Knowlage/PLC/06 Solved Tasks/Task 8 - Arithmetic Sequence Block.md",
+    "Knowlage/PLC/06 Solved Tasks/Task 7 - Formula With Limits.md",
+    "Knowlage/PLC/06 Solved Tasks/Task 5 - Timed Output Pattern.md",
+    "Knowlage/PLC/06 Solved Tasks/Task 3 - Motor Run Time Limit.md",
     "Knowlage/Artificial Intelligence/EKF - Pendulum Angle Example.md",
+    "Knowlage/Thesis - Mini Robot/Tabletop - Transform.md",
+    "Knowlage/Thesis - Mini Robot/Tabletop - Diagnostics.md",
+    "Knowlage/Thesis - Mini Robot/Tabletop - Chessboard capture.md",
+    "Knowlage/Thesis - Mini Robot/Tabletop - Camera survey.md",
+    "Knowlage/Thesis - Mini Robot/Surveyed references - Review.md",
+    "Knowlage/Thesis - Mini Robot/Surveyed references - Monitoring policy.md",
+    "Knowlage/Thesis - Mini Robot/Surveyed references - Marker geometry.md",
+    "Knowlage/Thesis - Mini Robot/Robot calibration - Review.md",
+    "Knowlage/Thesis - Mini Robot/Robot calibration - Geometry.md",
+    "Knowlage/Thesis - Mini Robot/Calibration - Workspace.md",
+    "Knowlage/Thesis - Mini Robot/Calibration - Tabletop.md",
+    "Knowlage/Thesis - Mini Robot/Calibration - Surveyed references.md",
+    "Knowlage/Thesis - Mini Robot/Calibration - Robot.md",
+    "Knowlage/Thesis - Mini Robot/Calibration - Camera.md",
+    "Knowlage/Thesis - Mini Robot",
     "Knowlage/Artificial Intelligence/Decision Trees.md",
     "Knowlage/Artificial Intelligence/Decision Theory and Expected Utility.md",
     "Knowlage/Artificial Intelligence/Decision Networks and Value of Information.md",
+    "Knowlage/Artificial Intelligence/Bayes Filter - Door Example.md",
     "Knowlage/Artificial Intelligence",
     "Knowlage/PLC/00 Maps of Content/Base app and ex.base",
     "Knowlage/PLC/cleanup_example_metadata.py",
@@ -388,7 +278,6 @@
     "Knowlage/PLC/Presentations/01_PLC_lecture_2025_4pp-2.pdf",
     "Knowlage/PLC/expand_remaining_examples.py",
     "Knowlage/PLC/expand_full_code_sections.py",
-    "Knowlage/PLC/Presentations/07_PLC_lecture_2025_hardware_6pp.pdf",
     "Knowlage/PLC/Attachments/Task Scans/T_9-10.jpg",
     "Knowlage/PLC/Attachments/Task Scans/T_8.jpg",
     "Knowlage/PLC/Attachments/Task Scans/T_7.jpg",
