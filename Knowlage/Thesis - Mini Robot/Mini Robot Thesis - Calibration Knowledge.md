@@ -19,6 +19,8 @@ The single-window redesign puts scrollable menus and settings on the left and ca
 
 The macOS build and test suite passed, including regression checks for the sidebar and wrapped instructions. The single-window navigation and tabletop tabs were checked in the native macOS app with sample calibration data. Physical camera capture and robot motion remain unverified for this change.
 
+Review follow-up added a draggable sidebar divider, visible connection status, and keyboard isolation for embedded prompts. **Esc** cancels a unit change. A finished path can start when its scope and motion readiness are valid, even while the preview is unavailable. Drawing a path still requires a fresh calibrated preview.
+
 ## Concepts for the thesis
 
 - **Intrinsics** describe the lens and camera matrix K. They belong to a physical camera, delivered resolution, and optical setup. Undistorting turns raw pixels into native-resolution pixels consistent with K.

@@ -11,6 +11,8 @@ tags: [thesis, calibration, procedure]
 2. Use a rigid, flat chessboard with **9 × 6 inner corners**, nominally **25 mm** square spacing. Measure the spacing in both directions. Camera intrinsics use the configured target spacing, so use a board that matches that target.
 3. In the left menu, choose the camera and select **Start camera**, then **Calibration**. Stage settings scroll on the left, while frames and overlays appear on the right. Use **Back** at the top left to return to the stage chooser. **Preview calibration screens** uses temporary sample data. Open **Calibration** for measurements. [Single-window UI redesign](https://github.com/Krzys2002/Mini_Robot/pull/353)
 
+Drag the divider to adjust the left sidebar. For **Change length unit**, **Yes** converts the numbers, **No** interprets the original numbers in the new unit, and **Cancel** or **Esc** keeps the original units and values.
+
 ## Run the five stages
 
 1. **Camera.** Load a compatible intrinsic profile or start capture. Collect accepted views while varying board position, size, in-plane angle and physical tilt. Calculate intrinsics, inspect overall and per-view RMS, then **Accept and next**. Save the accepted profile as appropriate. [[Calibration - Camera]]
