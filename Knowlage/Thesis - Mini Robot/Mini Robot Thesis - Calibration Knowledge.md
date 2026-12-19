@@ -21,6 +21,8 @@ The macOS build and test suite passed, including regression checks for the sideb
 
 Review follow-up added a draggable sidebar divider, visible connection status, and keyboard isolation for embedded prompts. **Esc** cancels a unit change. A finished path can start when its scope and motion readiness are valid, even while the preview is unavailable. Drawing a path still requires a fresh calibrated preview.
 
+The bottom bar now keeps robot selection, **Scan robots**, **Connect**, **Disconnect**, and connection status available across workspaces. Scan, select the intended robot, and connect from the bar. Hover over the connection status for telemetry. Use the **Manual drive** submenu for direction and speed controls. **Stop** and **E-stop** remain in the bottom bar. The macOS build and test suite passed, including a check that the bar stays visible when switching workspaces. [Bottom-bar commit](https://github.com/Krzys2002/Mini_Robot/commit/ca54e96)
+
 ## Concepts for the thesis
 
 - **Intrinsics** describe the lens and camera matrix K. They belong to a physical camera, delivered resolution, and optical setup. Undistorting turns raw pixels into native-resolution pixels consistent with K.
