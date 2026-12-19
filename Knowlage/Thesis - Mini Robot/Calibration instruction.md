@@ -9,7 +9,7 @@ tags: [thesis, calibration, procedure]
 
 1. Fix the camera and table. Record the camera identity, delivered resolution, focus and zoom settings, lighting, workspace ID, and measuring tools. Changes to the optics or camera position can invalidate downstream geometry.
 2. Use a rigid, flat chessboard with **9 × 6 inner corners**, nominally **25 mm** square spacing. Measure the spacing in both directions. Camera intrinsics use the configured target spacing, so use a board that matches that target.
-3. In the main window choose the camera and select **Start camera**, then **Calibration…**. **Calibration UI Preview** is for inspecting the workflow and temporary sample points. Use the normal wizard for measurements.
+3. In the left menu, choose the camera and select **Start camera**, then **Calibration**. Stage settings scroll on the left, while frames and overlays appear on the right. Use **Back** at the top left to return to the stage chooser. **Preview calibration screens** uses temporary sample data. Open **Calibration** for measurements. [Single-window UI redesign](https://github.com/Krzys2002/Mini_Robot/pull/353)
 
 ## Run the five stages
 
@@ -21,7 +21,7 @@ tags: [thesis, calibration, procedure]
 
 ## Check the result
 
-- Use **Top View** for rectified live tabletop pixels and **World View** for metric poses and headings. Confirm axes with an independent known point and keep the camera fixed.
+- Use **Top view** for rectified live tabletop pixels and **World model** for metric poses and headings. Confirm axes with an independent known point and keep the camera fixed.
 - Reopen Tabletop Camera survey after Robot estimation to see the last validated camera position and its source points. Reload a saved profile to check that the points, result, workspace identity and bound acquisition are restored.
 - Keep a named workspace profile and its linked `.acquisition` file together, with the original sidecar name. A survey applied in Tabletop alone stays in the session until included in a validated, saved Robot profile.
 - Record held-out errors, planar versus elevated localization mode, and any missing, stale or rejected evidence. Use the [[2026-12-04 - One-robot bench test]] for hardware pass/fail criteria.

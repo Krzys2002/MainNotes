@@ -2,6 +2,8 @@
 
 [[Calibration instruction|Procedure]] · Previous [[Calibration - Workspace]] · Next [[Calibration - Robot]]
 
+On the right, **All points** shows the tabletop reference points over the camera image. **Detected board** shows detected corners on the full frame and opens the **Chessboard capture** controls on the left. Use **Zoom to detected board** for a closer look.
+
 - [[Tabletop - Transform]] for the planar image-to-world mapping and reference list.
 - [[Tabletop - Chessboard capture]] for measured placements and importing detected points.
 - [[Tabletop - Camera survey]] for the measured 3D survey used by Robot calibration.

@@ -13,6 +13,12 @@ Start with [[Calibration instruction|the step-by-step calibration instruction]] 
 | Robot | [[Calibration - Robot]] · [[Robot calibration - Geometry]] · [[Robot calibration - Review]] |
 | Surveyed references | [[Calibration - Surveyed references]] · [[Surveyed references - Marker geometry]] · [[Surveyed references - Monitoring policy]] · [[Surveyed references - Review]] |
 
+## Desktop workspace update · 19 December 2026
+
+The single-window redesign puts scrollable menus and settings on the left and camera feeds, calibration images and maps on the right. **Back** returns to the previous menu. Stop and E-stop remain available across workspaces. Selecting a camera with a long name keeps the sidebar width stable, and the Camera instructions wrap to their full height. [Mini Robot PR #353](https://github.com/Krzys2002/Mini_Robot/pull/353)
+
+The macOS build and test suite passed, including regression checks for the sidebar and wrapped instructions. The single-window navigation and tabletop tabs were checked in the native macOS app with sample calibration data. Physical camera capture and robot motion remain unverified for this change.
+
 ## Concepts for the thesis
 
 - **Intrinsics** describe the lens and camera matrix K. They belong to a physical camera, delivered resolution, and optical setup. Undistorting turns raw pixels into native-resolution pixels consistent with K.

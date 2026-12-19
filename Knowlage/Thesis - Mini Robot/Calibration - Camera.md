@@ -2,6 +2,8 @@
 
 [[Calibration instruction|Procedure]] · Next [[Calibration - Workspace]]
 
+The live or reviewed camera image appears on the right. Scroll the left sidebar for capture settings and guidance. The chessboard instructions at the top wrap within the sidebar, and **Back** returns to the calibration chooser.
+
 | Field or control | What it does and why |
 | --- | --- |
 | Target / instructions | Shows board inner corners, squares and nominal spacing. Use the specified measured target so the solver uses correct geometry. |
