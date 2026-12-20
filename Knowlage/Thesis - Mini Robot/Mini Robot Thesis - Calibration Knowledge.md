@@ -23,6 +23,14 @@ Review follow-up added a draggable sidebar divider, visible connection status, a
 
 The bottom bar now keeps robot selection, **Scan robots**, **Connect**, **Disconnect**, and connection status available across workspaces. Scan, select the intended robot, and connect from the bar. Hover over the connection status for telemetry. Use the **Manual drive** submenu for direction and speed controls. **Stop** and **E-stop** remain in the bottom bar. The macOS build and test suite passed, including a check that the bar stays visible when switching workspaces. [Bottom-bar commit](https://github.com/Krzys2002/Mini_Robot/commit/ca54e96)
 
+## PR #353 review fixes · 20 December 2026
+
+- **Surveyed references.** When closing an edited marker entry, choose whether to discard the edits or keep working. Importing survey rows over existing markers also asks for confirmation. Both prompts open inside the same window and keep the editor underneath disabled until answered.
+- **Calibration shutdown.** Cancelling the session-close prompt keeps the active page and its edits open. Confirming closes the page and discards its unfinished camera capture or survey edits without a second prompt.
+- **Obstacle editing.** The Camera and Obstacle map tabs both suspend obstacle editing while drawing a path or running visual control. Finish or cancel the path draft, or pause visual control, to resume editing. [Review fixes](https://github.com/Krzys2002/Mini_Robot/commit/f9a38b6)
+
+The macOS suite passed, including checks that Esc dismisses a confirmation with focus outside the prompt and that the tabletop **Detect** and **Import** actions are reachable at 16 pt. Two opt-in audits were skipped and one test was disabled. The GitHub core and desktop checks both passed. [CI run](https://github.com/Krzys2002/Mini_Robot/actions/runs/50594536831)
+
 ## Concepts for the thesis
 
 - **Intrinsics** describe the lens and camera matrix K. They belong to a physical camera, delivered resolution, and optical setup. Undistorting turns raw pixels into native-resolution pixels consistent with K.
